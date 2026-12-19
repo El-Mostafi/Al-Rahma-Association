@@ -10,12 +10,14 @@ import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import tools.jackson.databind.json.JsonMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT, properties = "management.server.port=0")
+@ActiveProfiles("test")
 class ApiHttpTests {
 
     @Value("${local.server.port}")
@@ -54,6 +56,7 @@ class ApiHttpTests {
         var readiness = get(managementPort, "/actuator/health/readiness");
         assertThat(readiness.statusCode()).isEqualTo(200);
         assertThat(JSON.readTree(readiness.body()).path("status").asString()).isEqualTo("UP");
+        assertThat(get(managementPort, "/actuator/health/liveness").statusCode()).isEqualTo(200);
         assertThat(get(managementPort, "/actuator/env").statusCode()).isEqualTo(404);
     }
 
