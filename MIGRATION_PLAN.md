@@ -1,6 +1,6 @@
 # معهد الرحمة · Al Rahma Institute website migration
 
-**Status on 17 December 2026.** The project owner confirmed the public name **معهد الرحمة** and asked for a modern refresh of the original design from commit `6058881`, preserving the institute photography and the sheikh’s requested changes. Phase 1 delivers a working static preview for the sheikh and project owner to review. Start backend implementation only after they accept the name, logo, academic content and RTL design together.
+**Current status.** The optimized static **معهد الرحمة** site is saved at Git tag `phase-1-static` (commit `9da3d33`). The owner authorized local Phase 2 work with a review after every step. The sheikh’s editorial approval has not been recorded. Track corrections separately and confirm the content before importing or publishing it.
 
 ## Baseline before Phase 1
 
@@ -29,7 +29,7 @@ The site at the original assessment was an Arabic, right-to-left React 18 applic
 
 ## Implementation and validation
 
-Work in phase order. At the end of each phase, record the candidate commit, environment, check results, demo or screenshots, and the project owner's decision to accept or request changes. Resolve failed checks and repeat the affected demonstration before starting the next phase.
+Work in phase order. Record the candidate commit, environment, check results, demo or screenshots, and the project owner's decision to accept or request changes. During Phase 2, run the checks for each step and wait for the owner's acceptance before beginning the next one. Resolve failed checks and repeat the affected demonstration.
 
 ### Phase 1 — Rebrand, edit and validate the static public site
 
@@ -48,8 +48,16 @@ Work in phase order. At the end of each phase, record the candidate commit, envi
 
 ### Phase 2 — Start Spring Boot, PostgreSQL and Nginx locally
 
-- After Phase 1 sign-off, confirm the Vercel deployment, domain, hosting, media storage and intended staff permissions. Add a Maven wrapper, Spring Web, validation, persistence, Flyway and Actuator under `backend/`. Pin compatible runtime and container versions. Fill in the Compose base and development/test overrides with health checks, persistent storage and environment examples. Keep credentials outside Git.
-- Serve React and a small API through Nginx. Configure CI to build and check React, build Spring, and run integration checks against PostgreSQL. Record an internal readiness check that includes database connectivity.
+| Step | Work | Demonstration for approval |
+| --- | --- | --- |
+| 2.1 | [Local Spring Boot service](backend/README.md) with Maven Wrapper, Spring MVC, validation and Actuator | Build the executable JAR. Request the API root, a missing API path and internal health. Confirm the public port does not serve Actuator and the static frontend is unchanged. |
+| 2.2 | PostgreSQL in Docker Compose with a pinned image, separate dev and test settings, a health check and persistent storage | Start a local database with credentials outside Git. Verify readiness and a test record after container recreation. Keep test data separate. |
+| 2.3 | Spring persistence, Flyway and database readiness | Run migrations twice against a fresh test database. Verify the schema, persistence after restart, and readiness before, during and after a database outage. |
+| 2.4 | Containerize the API and serve React through Nginx | Start the local stack with one command. Test a direct refresh of `/news/1`, API routing, real 404s for missing API paths and assets, and isolation of management endpoints. |
+| 2.5 | CI and reproducibility | From a fresh checkout, run the frontend build and checks, the backend tests against PostgreSQL and the proxy smoke tests. Confirm the deployment baseline, domain, hosting, media storage and staff permissions before Phase 3. |
+
+**Step 2.1 passed local checks and awaits owner review.** On Windows with JDK 21 and Spring Boot 4.2.1, `mvnw.cmd clean verify` built the executable JAR and passed all three HTTP tests. The packaged API returned 200 on `/api/v1` and a JSON 404 on `/api/v1/missing`. Health and readiness reported `UP` on the management port. The API port returned 404 for health. Both listeners were bound to loopback. The frontend matched `phase-1-static`, and the static preview returned 200 at `/` and `/news/1`. [Reproduce the checks](backend/README.md#validate-step-21). Steps 2.2 through 2.5 have not started.
+
 - **Accept when** a fresh checkout starts using the documented commands, migrations succeed on an empty database and on a second start, a test record survives restart, and CI passes. Refreshing `/news/1` must open React. An unknown API resource must return an API 404.
 
 ### Phase 3 — Protect the admin area with Keycloak
@@ -97,4 +105,4 @@ Work in phase order. At the end of each phase, record the candidate commit, envi
 
 Choose **جولة مصوّرة** on the homepage. Scroll through the six photos and follow the reading scene into the supervisor’s profile, then scroll back up. Open any photo or use **تصفّح الصور** with the keyboard. Check [desktop](review/phase-1-tour-desktop.png) and [mobile](review/phase-1-tour-mobile.png) framing. Short screens, browsers without scroll timelines and visitors who prefer reduced motion get a gallery followed by the profile in normal page order.
 
-**Next review.** Review the static Phase 1 candidate with the sheikh. Record any corrections to credentials, venues and contact details, then record acceptance before starting Spring Boot, PostgreSQL or Keycloak.
+**Editorial follow-up.** Review the saved static site with the sheikh. Record any corrections to credentials, venues, lesson visibility and contact details, then record the accepted version for later imports and publication.
