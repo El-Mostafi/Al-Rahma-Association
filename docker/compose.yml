@@ -1,0 +1,29 @@
+# Combine with exactly one environment file, compose.dev.yml or compose.test.yml.
+services:
+  postgres:
+    image: postgres:18.7-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --auth-host=scram-sha-256"
+    secrets:
+      - db_admin
+      - db_owner
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/01-owner.sql:/docker-entrypoint-initdb.d/01-owner.sql:ro
+    healthcheck:
+      # Authenticate the database owner over TCP after initialization completes.
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$$(cat /run/secrets/db_owner)"
+          psql -X -w -h 127.0.0.1 -U "$$POSTGRES_DB" -d "$$POSTGRES_DB"
+          -v ON_ERROR_STOP=1 -c 'SELECT 1' >/dev/null
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  pgdata:

@@ -1,0 +1,13 @@
+name: alrahma-test
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: alrahma_test
+    ports:
+      - "127.0.0.1:15433:5432"
+
+secrets:
+  db_admin:
+    file: ./.secrets/test-admin
+  db_owner:
+    file: ./.secrets/test-owner

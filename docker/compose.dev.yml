@@ -1,0 +1,13 @@
+name: alrahma-dev
+services:
+  postgres:
+    environment:
+      POSTGRES_DB: alrahma_dev
+    ports:
+      - "127.0.0.1:15432:5432"
+
+secrets:
+  db_admin:
+    file: ./.secrets/dev-admin
+  db_owner:
+    file: ./.secrets/dev-owner
