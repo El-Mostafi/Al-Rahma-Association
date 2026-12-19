@@ -1,0 +1,248 @@
+/* Normal-flow gallery is also the fallback for short screens and reduced motion. */
+.home-profile {
+  padding-block: 0;
+  overflow: visible;
+  --header-height: 82px;
+  scroll-margin-top: calc(var(--header-height) - 88px);
+}
+@media (max-width: 1023px) {
+  .home-profile { --header-height: 70px; }
+}
+.tour-album {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  height: clamp(570px, 54vw, 900px);
+}
+.tour-wall {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 1820px;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+.tour-print {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  height: var(--height);
+  translate: -50% -50%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e2d7c3;
+  box-shadow: 0 12px 30px -10px #221c1233;
+  cursor: zoom-in;
+}
+.tour-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease-out);
+}
+.tour-print svg {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  color: white;
+  filter: drop-shadow(0 1px 3px #0009);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.tour-print:is(:hover, :focus-visible) img { transform: scale(1.055); }
+.tour-print:is(:hover, :focus-visible) svg { opacity: 1; }
+.tour-print:nth-child(1) {
+  --left: 44%; --top: 17%; --width: 24%; --height: 28%;
+}
+.tour-print-reading {
+  --left: 15%; --top: 31%; --width: min(20%, 34svh); --height: auto;
+  aspect-ratio: .9;
+  box-shadow: none;
+}
+.tour-print-reading img { object-position: 50% 70%; }
+.tour-print:nth-child(3) {
+  --left: 82%; --top: 26%; --width: 23%; --height: 37%;
+}
+.tour-print:nth-child(4) {
+  --left: 85%; --top: 72%; --width: 17%; --height: 38%;
+}
+.tour-print:nth-child(5) {
+  --left: 57%; --top: 83%; --width: 24%; --height: 28%;
+}
+.tour-print:nth-child(6) {
+  --left: 24%; --top: 76%; --width: 17%; --height: 34%;
+}
+.tour-center {
+  position: relative;
+  text-align: center;
+}
+.tour-center h2 {
+  font-size: clamp(48px, min(5.65vw, 10svh), 98px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.tour-center button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: clamp(16px, 1.3vw, 20px);
+  color: var(--ochre);
+}
+.tour-center button svg { transition: transform .4s var(--ease-out); }
+.tour-center button:hover svg { transform: translateX(-7px); }
+.profile-frame { padding-block: clamp(64px, 7vw, 112px); overflow: clip; }
+@media (min-width: 761px) and (max-width: 1023px) {
+  .tour-print:nth-child(1) { --width: 32%; --height: min(27%, 22vw); }
+  .tour-print:nth-child(3) { --width: 27%; --height: min(35%, 30vw); }
+  .tour-print:nth-child(4) { --width: 22%; --height: min(37%, 28vw); }
+  .tour-print:nth-child(5) { --width: 30%; --height: min(27%, 22vw); }
+  .tour-print:nth-child(6) { --width: 22%; --height: min(34%, 28vw); }
+}
+@media (max-width: 760px) {
+  .tour-album { height: clamp(520px, 138vw, 690px); }
+  .tour-center h2 { font-size: clamp(38px, 10.4vw, 60px); }
+  .tour-print { border-radius: 7px; }
+  .tour-print:nth-child(1) { --left: 24%; --top: 12%; --width: 39%; --height: 16%; }
+  .tour-print-reading { --left: 19%; --top: 31%; --width: min(26%, 88px); }
+  .tour-print:nth-child(3) { --left: 73%; --top: 23%; --width: 43%; --height: 27%; }
+  .tour-print:nth-child(4) { --left: 82%; --top: 69%; --width: 26%; --height: 17%; }
+  .tour-print:nth-child(5) { --left: 73%; --top: 87%; --width: 42%; --height: 15%; }
+  .tour-print:nth-child(6) { --left: 28%; --top: 78%; --width: 37%; --height: 29%; }
+  @supports (width: 1cqh) {
+    .tour-print-reading { --width: min(26%, 16cqh); }
+    .tour-print:nth-child(5) { --width: min(42%, 29cqh); }
+  }
+}
+
+/* The camera travels through the photo wall, then settles on the supervisor.
+   Perspective projects each print out from the same vanishing point. */
+@keyframes enter-wall {
+  from { opacity: .5; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pass-print {
+  from { transform: translateZ(0); opacity: 1; }
+  54% { opacity: 1; }
+  to { transform: translateZ(580px); opacity: 0; }
+}
+@keyframes enter-title {
+  from { opacity: 0; transform: translateY(42px) scale(.84); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pass-title {
+  from { opacity: 1; visibility: visible; transform: scale(1); }
+  to { opacity: 0; visibility: hidden; transform: scale(1.52); }
+}
+@keyframes release-album {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes carry-photo {
+  from {
+    visibility: hidden;
+    transform: translate(var(--start-x), var(--start-y)) scale(var(--start-scale));
+  }
+  to { visibility: visible; transform: none; }
+}
+@keyframes place-portrait {
+  from { opacity: 0; transform: translate(16%, 24%) rotate(6deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes unveil-bio {
+  from { opacity: 0; translate: 0 44px; pointer-events: none; }
+  1% { pointer-events: auto; }
+  to { opacity: 1; translate: 0 0; pointer-events: auto; }
+}
+
+@supports (view-timeline-name: --tour) and (animation-range: contain 0% contain 100%) and (width: 1cqh) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 620px) and (min-width: 761px),
+         (prefers-reduced-motion: no-preference) and (min-height: 650px) and (max-width: 760px) {
+    .home-profile {
+      --stage-height: calc(100svh - var(--header-height));
+      min-height: calc(var(--stage-height) + 92svh);
+      view-timeline: --tour block;
+      view-timeline-inset: var(--header-height) 0px;
+    }
+    .tour-stage {
+      position: sticky;
+      top: var(--header-height);
+      height: var(--stage-height);
+      display: grid;
+      isolation: isolate;
+      overflow: clip;
+    }
+    .tour-album, .profile-frame {
+      grid-area: 1 / 1;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+    }
+    .tour-album {
+      z-index: 1;
+      pointer-events: none;
+      animation: release-album linear forwards;
+      animation-timeline: --tour;
+      animation-range: contain 50% contain 62%;
+    }
+    .tour-wall { max-height: min(88vw, 960px); }
+    .tour-print, .tour-center { pointer-events: auto; }
+    .tour-print {
+      animation: enter-wall cubic-bezier(.32,.07,.2,1) backwards, pass-print cubic-bezier(.45,.02,.55,1) forwards;
+      animation-timeline: --tour;
+      animation-range: entry 0% entry 55%, contain 5% contain 68%;
+    }
+    .tour-print:nth-child(2n) {
+      animation-range: entry 0% entry 48%, contain 0% contain 58%;
+    }
+    .tour-print.tour-print-reading {
+      animation-name: enter-wall, release-album;
+      animation-range: entry 0% entry 48%, contain 6% contain 10%;
+    }
+
+    .tour-center {
+      animation: enter-title var(--ease-out) backwards, pass-title ease-in forwards;
+      animation-timeline: --tour;
+      animation-range: entry 38% entry 87%, contain 8% contain 36%;
+    }
+    .profile-frame {
+      display: grid;
+      align-items: center;
+      padding-block: 26px;
+    }
+    .profile-reading {
+      animation: carry-photo cubic-bezier(.35,0,.22,1) both;
+      animation-timeline: --tour;
+      animation-range: contain 10% contain 74%;
+    }
+    .profile-portrait {
+      animation: place-portrait ease-out both;
+      animation-timeline: --tour;
+      animation-range: contain 43% contain 80%;
+    }
+    .profile-intro > * {
+      animation: unveil-bio ease-out both;
+      animation-timeline: --tour;
+      animation-range: contain 34% contain 63%;
+    }
+    .profile-intro h2 { animation-range: contain 36% contain 66%; }
+    .profile-intro h2 + p { animation-range: contain 39% contain 70%; }
+    .profile-actions { animation-range: contain 42% contain 74%; }
+    @media (max-width: 760px) {
+      .profile-photos { max-width: min(310px, 42svh); }
+      .profile-inner { gap: 34px; }
+      .tour-wall { max-height: min(154vw, 795px); }
+    }
+    @media (max-width: 760px) and (max-height: 739px) {
+      .profile-frame { padding-block: 10px; }
+      .profile-photos { max-width: 234px; }
+      .profile-inner { gap: 22px; }
+      .profile-actions { margin-top: 10px; }
+    }
+  }
+}

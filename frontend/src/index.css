@@ -1,0 +1,226 @@
+@import "./navigation.css";
+@import "./home.css";
+@import "./pages.css";
+@import "./motion.css";
+@import "./tour.css";
+@import "./book.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: Amiri;
+  src: url("/fonts/Amiri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Tajawal;
+  src: url("/fonts/Tajawal-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Tajawal;
+  src: url("/fonts/Tajawal-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Amiri;
+  src: url("/fonts/Amiri-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Tajawal;
+  src: url("/fonts/Tajawal-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@layer base {
+  body {
+    font-family: "Tajawal", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Amiri", serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    scrollbar-width: thin;
+    scrollbar-color: #677e70 #f9f7f1;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #996722;
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Each strip has a clickable timeline and previous/next controls in RTL order. */
+.swiper.card-carousel {
+  --track: #ced9d2;
+  --control: var(--pine);
+  --swiper-wrapper-transition-timing-function: var(--ease-out);
+  padding-block: 12px 78px;
+}
+.home-lessons .card-carousel { --track: #53746d; --control: var(--gold); }
+.swiper .swiper-slide { height: auto; }
+.swiper.card-carousel:has(.swiper-pagination-lock) { padding-bottom: 8px; }
+.card-carousel:has(.swiper-pagination-lock) .carousel-play { display: none; }
+.card-carousel :is(.swiper-button-next, .swiper-button-prev, .carousel-play) {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 3;
+  bottom: 4px;
+  height: 44px;
+  width: 44px;
+  color: var(--control);
+  border-radius: 50%;
+  border: 1px solid var(--track);
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.card-carousel .swiper-button-lock { display: none; }
+.card-carousel .swiper-button-next { left: 4px; }
+.card-carousel .swiper-button-prev { left: 58px; }
+.card-carousel .swiper-navigation-icon { height: 15px; }
+.card-carousel .swiper-button-next svg { transform: rotate(180deg); }
+.card-carousel .carousel-play { right: 4px; }
+.card-carousel :is(.swiper-button-next, .swiper-button-prev, .carousel-play):hover {
+  background: var(--control);
+  color: white;
+}
+.home-lessons .card-carousel :is(.swiper-button-next, .swiper-button-prev, .carousel-play):hover {
+  color: var(--deep-pine);
+}
+.swiper.card-carousel .swiper-pagination:not(.swiper-pagination-lock) {
+  display: flex;
+  align-items: center;
+  inset: auto 4px 4px 128px;
+  height: 44px;
+  width: auto;
+}
+.swiper.card-carousel:has(.carousel-play) .swiper-pagination { right: 68px; }
+.swiper.card-carousel .swiper-pagination .swiper-pagination-bullet {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  align-items: center;
+  border-radius: 0;
+  margin: 0;
+  opacity: 1;
+  background: transparent;
+}
+.card-carousel .swiper-pagination-bullet::before {
+  content: "";
+  background: var(--track);
+  height: 2px;
+  transition: transform .35s, background-color .35s;
+}
+.card-carousel :is(.swiper-pagination-bullet-active, .swiper-pagination-bullet:hover)::before {
+  background: var(--control);
+  transform: scaleY(2);
+}
+.home-lessons .card-carousel :focus-visible { outline-color: var(--gold); }
+.gallery-swiper-desktop .swiper-slide button > span { transition: opacity .4s; }
+.gallery-swiper-desktop .swiper-slide:not(.swiper-slide-active) button:not(:focus-visible) > span {
+  opacity: 0;
+}
+@media (max-width: 600px) {
+  .card-carousel :is(.swiper-button-next, .swiper-button-prev, .carousel-play) { width: 38px; height: 38px; }
+  .card-carousel .swiper-button-prev { left: 49px; }
+  .swiper.card-carousel .swiper-pagination:not(.swiper-pagination-lock) { left: 102px; height: 38px; }
+  .swiper.card-carousel:has(.carousel-play) .swiper-pagination { right: 55px; }
+}
+.photo-dialog {
+  margin: auto;
+  max-width: 98vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  overflow: visible;
+}
+.photo-dialog::backdrop {
+  background: rgb(2 15 13 / 94%);
+}
+.photo-viewer {
+  position: relative;
+  width: min(1400px, 94vw);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--deep-pine);
+  color: #fff;
+}
+.photo-viewer > img {
+  display: block;
+  width: 100%;
+  height: min(78dvh, calc(94dvh - 85px));
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  object-fit: contain;
+}
+.photo-viewer button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  color: white;
+  background: var(--pine);
+}
+.photo-viewer button:focus-visible {
+  outline-color: #ecc781;
+  outline-offset: -3px;
+}
+.viewer-close {
+  z-index: 1;
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+}
+.viewer-bar > div {
+  text-align: center;
+  line-height: 1.45;
+}
+.viewer-bar small {
+  display: block;
+  color: #d3ddce;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
