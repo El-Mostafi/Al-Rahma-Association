@@ -1,5 +1,7 @@
 # Local PostgreSQL for معهد الرحمة
 
+For the full site, use the [one-command startup](../README.md#run-the-local-site). The commands below are for working on PostgreSQL separately.
+
 Step 2.2 runs PostgreSQL 18.7 for development and tests. Each environment has a separate Compose project, network, named volume, database and pair of passwords. [Step 2.3](../backend/README.md#validate-step-23) connects Spring Boot to these databases and applies Flyway migrations.
 
 | Project | Local address | Database and owner login | Named volume |

@@ -6,6 +6,47 @@ services:
     ports:
       - "127.0.0.1:15432:5432"
 
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.prod
+    environment:
+      SPRING_PROFILES_ACTIVE: container
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/alrahma_dev
+      SPRING_DATASOURCE_USERNAME: alrahma_dev
+    secrets:
+      - source: db_owner
+        target: spring.datasource.password
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [default, web]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:8081/actuator/health/readiness"]
+      interval: 10s
+      start_period: 45s
+      timeout: 5s
+      retries: 6
+
+  nginx:
+    build:
+      context: ..
+      dockerfile: frontend/Dockerfile.prod
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [web]
+    ports:
+      - "127.0.0.1:8088:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:8080/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  web:
+
 secrets:
   db_admin:
     file: ./.secrets/dev-admin

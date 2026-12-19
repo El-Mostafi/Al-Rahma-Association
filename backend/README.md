@@ -2,6 +2,8 @@
 
 The Spring Boot API uses PostgreSQL, Spring Data JPA and Flyway. The React site still uses [Phase 1 content](../frontend/src/data). See the [migration plan](../MIGRATION_PLAN.md) for the review steps.
 
+For the containerized site, follow the [one-command setup](../README.md#run-the-local-site). The container uses the `container` profile, the Compose database hostname and a password mounted at `/run/secrets/spring.datasource.password`. Reach the API through [Nginx](http://127.0.0.1:8088/api/v1). The direct addresses below apply only when running the JAR on the host.
+
 ## Build and run
 
 Use JDK 21 and [start both PostgreSQL services](../docker/README.md#start-locally) first. The project includes Maven Wrapper scripts for Windows and Unix. The first build downloads Maven and its dependencies. Run the commands below from the repository root. Keep the working directory at `backend/` when launching the JAR so the local profiles can read the existing secret files.
