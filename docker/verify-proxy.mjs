@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-const origin = "http://127.0.0.1:8088";
+const origin = "http://127.0.0.1:" + (process.env.ALRAHMA_WEB_PORT || "8088");
 
 async function request(path, expected = 200, headers = {}) {
   const response = await fetch(origin + path, {

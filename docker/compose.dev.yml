@@ -4,7 +4,7 @@ services:
     environment:
       POSTGRES_DB: alrahma_dev
     ports:
-      - "127.0.0.1:15432:5432"
+      - "127.0.0.1:${ALRAHMA_DEV_DB_PORT:-15432}:5432"
 
   backend:
     build:
@@ -37,7 +37,7 @@ services:
         condition: service_healthy
     networks: [web]
     ports:
-      - "127.0.0.1:8088:8080"
+      - "127.0.0.1:${ALRAHMA_WEB_PORT:-8088}:8080"
     healthcheck:
       test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:8080/index.html"]
       interval: 10s

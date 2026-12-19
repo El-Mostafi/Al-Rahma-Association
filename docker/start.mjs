@@ -11,4 +11,4 @@ execFileSync("docker", [
   windowsHide: true,
 });
 
-console.log("Al Rahma Institute is running at http://127.0.0.1:8088/");
+console.log("Al Rahma Institute is running at http://127.0.0.1:" + (process.env.ALRAHMA_WEB_PORT || "8088") + "/");

@@ -82,7 +82,9 @@ class DatabaseLifecycleIT {
     }
 
     private void compose(String action) throws IOException, InterruptedException {
-        var process = new ProcessBuilder("docker", "compose", "-p", "alrahma-test",
+        String project = System.getenv().getOrDefault("ALRAHMA_TEST_PROJECT", "alrahma-test");
+        assertThat(project).matches("alrahma-test|alrahma-ci-[0-9a-f]{12}-test");
+        var process = new ProcessBuilder("docker", "compose", "-p", project,
                 "-f", "../docker/compose.yml", "-f", "../docker/compose.test.yml", action, "postgres")
                 .inheritIO().start();
         assertThat(process.waitFor()).as("docker compose %s postgres", action).isZero();

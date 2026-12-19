@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 /docker/.secrets/
+/ci/node_modules/
 .idea/
 .vscode/
 
