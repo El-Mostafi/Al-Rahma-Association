@@ -42,6 +42,8 @@ See the [Nginx configuration](docker/nginx/nginx.conf), [standalone API tests](b
 
 The [CI workflow](.github/workflows/ci.yml) checks pushes and pull requests. It runs on Ubuntu with a read-only repository token. It builds the application and runs integration tests without deploying the site.
 
+The hosted job downloads Maven and dependencies through the [Google-hosted Maven Central mirror](https://storage-download.googleapis.com/maven-central/index.html). The wrapper checks the distribution against its pinned SHA-256. Local builds default to Maven Central. The existing Vercel integration builds a separate static preview from `frontend/` using the [root configuration](vercel.json). Use the Docker stack to test the API.
+
 To repeat the job in a **fresh checkout**, use Bash (Git Bash on Windows), Node.js 22, JDK 21, Google Chrome and Docker Compose v2 with Linux containers. Set `JAVA_HOME` to your JDK 21 installation. Run from the repository root.
 
 ```bash

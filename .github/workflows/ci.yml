@@ -47,4 +47,7 @@ jobs:
         run: npm ci --no-audit --no-fund
         working-directory: ci
       - name: Verify migrations, restart recovery, proxy and browser routes
+        env:
+          MVNW_REPOURL: https://maven-central.storage-download.googleapis.com/maven2
+          MAVEN_ARGS: --settings .mvn/ci-settings.xml
         run: bash ci/integration.sh

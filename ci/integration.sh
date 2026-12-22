@@ -48,7 +48,12 @@ db_address=$("${db[@]}" port postgres 5432)
 [[ $("${db[@]}" port postgres 5432) == "$db_address" ]]
 
 echo "Building and checking the full site in $prefix-site"
-"${site[@]}" up --build -d --wait --wait-timeout 180
+build_args=()
+if [[ -n ${MVNW_REPOURL:-} ]]; then
+  build_args=(--build-arg MVNW_REPOURL --build-arg MAVEN_ARGS)
+fi
+"${site[@]}" build "${build_args[@]}"
+"${site[@]}" up --no-build -d --wait --wait-timeout 180
 web_address=$("${site[@]}" port nginx 8080)
 [[ $web_address =~ ^127\.0\.0\.1:[1-9][0-9]*$ ]]
 "${site[@]}" exec -T nginx nginx -t
